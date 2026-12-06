@@ -51,7 +51,11 @@ document.getElementById('pick')!.addEventListener('change', (e) => {
 
 // Dev-only: lets the fake host page (host.html) press toolbar buttons inside this
 // cross-origin frame, so popup behaviour can be tested in a partitioned iframe.
+const hostUrl = new URL(location.href);
+const hostName = location.hostname === 'localhost' ? '127.0.0.1' : location.hostname === '127.0.0.1' ? 'localhost' : '';
+if (hostName) hostUrl.hostname = hostName;
 window.addEventListener('message', (e) => {
+  if (!hostName || window.parent === window || e.source !== window.parent || e.origin !== hostUrl.origin) return;
   if (e.data?.type === 'dev-click') (document.querySelector(e.data.selector) as HTMLElement | null)?.click();
   if (e.data?.type === 'dev-pick') {
     const picker = document.querySelector('.pbdd-picker') as HTMLSelectElement;

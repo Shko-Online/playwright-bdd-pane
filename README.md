@@ -102,6 +102,8 @@ npm run dev        # http://localhost:5173/host.html  (viewer in a cross-origin 
                    # http://localhost:5173/dev.html   (viewer top-level, handy for devtools)
 npm run storybook  # http://localhost:6006  (demo run page and the viewer's states)
 npm run typecheck
+npx playwright-core install chromium  # once, for the browser test
+node --test tests/dev-message.test.mjs
 ```
 
 To update the Playwright Trace Viewer, change the version of `playwright-core` in [package.json](package.json).
