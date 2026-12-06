@@ -88,6 +88,8 @@ Report pages are served from `blob:` URLs, which can't act as a base for relativ
 
 ## Develop
 
+Use Node.js 26.13 or later for the repository's development and release tooling.
+
 ```sh
 npm install
 (cd tasks/PublishPlaywrightBddReport && npm install)
