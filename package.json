@@ -32,7 +32,7 @@
     "storybook": "^11.0.3",
     "tfx-cli": "^0.24.2",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.3"
   },
   "overrides": {
     "tfx-cli": {
